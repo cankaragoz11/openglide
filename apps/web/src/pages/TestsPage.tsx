@@ -1,14 +1,16 @@
 import {
-  analyzeStroke, cmPer360, convertSens, GAMES, MIN_STROKE, parsePositive, snapVerdict, STROKES_NEEDED,
+  analyzeStroke, cmPer360, convertSens, GAMES, HoldDetector, MIN_STROKE, parsePositive, ScrollJumpDetector, snapVerdict, STROKES_NEEDED,
   type GameId, type Move, type Stroke,
 } from '@openglide/core';
-import { Crosshair, MousePointerClick, PenLine, RotateCcw } from 'lucide-react';
+import { Crosshair, Hand, MousePointerClick, PenLine, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Card, Segmented } from '../components/ui';
 import { useT } from '../lib/settings';
 import './tests.css';
 
 const CHATTER_MS = 80;
+/** Long enough for a tired switch to slip. */
+const HOLD_MS = 5000;
 
 function PollingTest() {
   const t = useT();
@@ -191,20 +193,24 @@ function ClickTest() {
   );
 }
 
+const NO_SCROLL = { up: 0, down: 0, jumps: 0 };
+
 function ScrollTest() {
   const t = useT();
   const pad = useRef<HTMLDivElement>(null);
-  const [counts, setCounts] = useState({ up: 0, down: 0 });
+  const [counts, setCounts] = useState(NO_SCROLL);
   const [dir, setDir] = useState<'up' | 'down' | null>(null);
 
   useEffect(() => {
     const el = pad.current!;
+    const watch = new ScrollJumpDetector();
     let timer: ReturnType<typeof setTimeout>;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       if (e.deltaY === 0) return;
       const d = e.deltaY < 0 ? 'up' : 'down';
-      setCounts((c) => ({ ...c, [d]: c[d] + 1 }));
+      const jumps = watch.push(e.timeStamp, d);
+      setCounts((c) => ({ ...c, [d]: c[d] + 1, jumps: c.jumps + jumps }));
       setDir(d);
       clearTimeout(timer);
       timer = setTimeout(() => setDir(null), 150);
@@ -214,7 +220,16 @@ function ScrollTest() {
   }, []);
 
   return (
-    <Card title={t('tests.scroll')} desc={t('tests.scrollDesc')}>
+    <Card
+      title={t('tests.scroll')}
+      desc={t('tests.scrollDesc')}
+      action={
+        <button className="btn sm ghost" onClick={() => setCounts(NO_SCROLL)}>
+          <RotateCcw size={14} />
+          {t('tests.reset')}
+        </button>
+      }
+    >
       <div ref={pad} className={`test-pad scroll-pad ${dir ?? ''}`}>
         <div className="scroll-count">
           <span className="faint small">▲ {t('tests.up')}</span>
@@ -225,6 +240,61 @@ function ScrollTest() {
           <span className="mono big">{counts.down}</span>
         </div>
       </div>
+      <p className={`wear-note small ${counts.jumps ? 'bad' : 'faint'}`} aria-live="polite">
+        {counts.jumps ? t('tests.scrollJumps', { n: counts.jumps }) : t('tests.scrollOk')}
+      </p>
+    </Card>
+  );
+}
+
+/** A worn switch lets go for a moment during a long press, which drops files and stops automatic fire. */
+function HoldTest() {
+  const t = useT();
+  const hold = useRef(new HoldDetector());
+  const [state, setState] = useState({ holding: false, ms: 0, drops: 0 });
+
+  useEffect(() => {
+    const read = (now: number) => {
+      const h = hold.current;
+      setState({ holding: h.holding, ms: h.length(now), drops: h.drops });
+    };
+    const onUp = (e: MouseEvent) => {
+      if (e.button !== 0) return;
+      hold.current.up(e.timeStamp);
+      read(e.timeStamp);
+    };
+    const timer = setInterval(() => hold.current.holding && read(performance.now()), 100);
+    window.addEventListener('mouseup', onUp);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('mouseup', onUp);
+    };
+  }, []);
+
+  const verdict = state.drops
+    ? t('tests.holdDrops', { n: state.drops })
+    : !state.holding && state.ms >= HOLD_MS
+      ? t('tests.holdOk')
+      : state.holding || !state.ms
+        ? t('tests.holdWait')
+        : t('tests.holdShort');
+
+  return (
+    <Card title={t('tests.hold')} desc={t('tests.holdDesc', { s: HOLD_MS / 1000 })}>
+      <div
+        className={`test-pad hold-pad ${state.holding ? 'on' : ''}`}
+        onMouseDown={(e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          hold.current.down(e.timeStamp);
+          setState({ holding: true, ms: hold.current.length(e.timeStamp), drops: hold.current.drops });
+        }}
+      >
+        <Hand size={22} />
+        <span className="mono big">{(state.ms / 1000).toFixed(1)} s</span>
+        <span className="hold-bar" style={{ transform: `scaleX(${Math.min(1, state.ms / HOLD_MS)})` }} />
+      </div>
+      <p className={`wear-note small ${state.drops ? 'bad' : 'faint'}`} aria-live="polite">{verdict}</p>
     </Card>
   );
 }
@@ -511,6 +581,7 @@ export function TestsPage() {
             <ScrollTest />
           </div>
         </div>
+        <HoldTest />
         <SnapTest />
         <DpiAnalyzer />
         <SensConverter />
