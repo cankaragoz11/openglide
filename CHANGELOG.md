@@ -4,6 +4,10 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **Hold test** on the Hardware tests page: hold the left button for five seconds and see whether the switch lets go by itself, which is why dragged files drop.
+- The **scroll test** now counts wrong-way jumps, the sign of a worn or dusty wheel, and can be reset.
+
 ## [0.5.0] - 2026-12-26
 
 ### Added
