@@ -37,6 +37,16 @@
 .dpi-pad.measuring { border-color: var(--accent); border-style: solid; background-color: var(--accent-soft); cursor: none; }
 .dpi-result { display: grid; justify-items: end; gap: 2px; }
 
+/* Wrapping keeps the four game names inside a phone screen */
+.sens-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin-bottom: 14px; }
+.sens-form .segmented { flex-wrap: wrap; }
+.sens-field { display: grid; gap: 4px; }
+.sens-field .input { width: 110px; }
+.sens-field .input[aria-invalid] { border-color: var(--danger); }
+.sens-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.sens-out dd { margin: 0; }
+.sens-out .same { border-color: var(--accent); }
+
 .snap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: center; }
 .snap-pad { height: 220px; }
 .snap-pad.measuring { border-color: var(--accent); border-style: solid; cursor: none; }

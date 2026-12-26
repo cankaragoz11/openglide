@@ -236,6 +236,14 @@ export const en = {
   'tests.measuring': 'Move now, then click to stop…',
   'tests.result': 'Measured',
   'tests.counts': 'counts',
+  'tests.sens': 'Sensitivity converter',
+  'tests.sensDesc': 'Keep the same aim in another game or after a DPI change: the mouse travels the same distance for a full turn.',
+  'tests.sensFrom': 'The game you know',
+  'tests.sensSens': 'Sensitivity',
+  'tests.sensDpi': 'DPI now',
+  'tests.sensNewDpi': 'New DPI (optional)',
+  'tests.sensTurn': 'One full turn',
+  'tests.sensNote': 'For normal view, not zoomed scopes. Turn off mouse acceleration in the game and in Windows. Not sure about your DPI? Measure it above.',
 
   // drivers
   'drivers.title': 'Driver downloads',

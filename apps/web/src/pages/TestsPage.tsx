@@ -1,4 +1,7 @@
-import { analyzeStroke, MIN_STROKE, snapVerdict, STROKES_NEEDED, type Move, type Stroke } from '@openglide/core';
+import {
+  analyzeStroke, cmPer360, convertSens, GAMES, MIN_STROKE, parsePositive, snapVerdict, STROKES_NEEDED,
+  type GameId, type Move, type Stroke,
+} from '@openglide/core';
 import { Crosshair, MousePointerClick, PenLine, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Card, Segmented } from '../components/ui';
@@ -440,6 +443,56 @@ function DpiAnalyzer() {
   );
 }
 
+function SensConverter() {
+  const t = useT();
+  const [game, setGame] = useState<GameId>('valorant');
+  const [text, setText] = useState({ sens: '0.4', dpi: '800', newDpi: '' });
+  const sens = parsePositive(text.sens);
+  const dpi = parsePositive(text.dpi);
+  const newDpi = text.newDpi.trim() ? parsePositive(text.newDpi) : dpi;
+  const ready = sens !== null && dpi !== null && newDpi !== null;
+
+  const field = (key: keyof typeof text, label: string, placeholder?: string) => (
+    <label className="sens-field">
+      <span className="faint small">{label}</span>
+      <input
+        className="input num"
+        inputMode="decimal"
+        value={text[key]}
+        placeholder={placeholder}
+        aria-invalid={key === 'newDpi' && !text.newDpi.trim() ? undefined : parsePositive(text[key]) === null || undefined}
+        onChange={(e) => setText({ ...text, [key]: e.target.value })}
+      />
+    </label>
+  );
+
+  return (
+    <Card title={t('tests.sens')} desc={t('tests.sensDesc')}>
+      <div className="sens-form">
+        <Segmented label={t('tests.sensFrom')} value={game} onChange={setGame} options={GAMES.map((g) => ({ value: g.id, label: g.name }))} />
+        {field('sens', t('tests.sensSens'))}
+        {field('dpi', t('tests.sensDpi'))}
+        {field('newDpi', t('tests.sensNewDpi'), text.dpi)}
+      </div>
+      <dl className="sens-out" aria-live="polite">
+        {GAMES.map((g) => (
+          <div key={g.id} className={`mini-stat ${g.id === game && ready && dpi === newDpi ? 'same' : ''}`}>
+            <dt className="faint small">{g.name}</dt>
+            <dd className="mono big">{ready ? Number(convertSens(game, sens, g.id, dpi, newDpi).toPrecision(4)) : '—'}</dd>
+          </div>
+        ))}
+        <div className="mini-stat">
+          <dt className="faint small">{t('tests.sensTurn')}</dt>
+          <dd className="mono big">
+            {ready ? cmPer360(game, sens, dpi).toFixed(1) : '—'} <small>cm</small>
+          </dd>
+        </div>
+      </dl>
+      <p className="faint small">{t('tests.sensNote')}</p>
+    </Card>
+  );
+}
+
 export function TestsPage() {
   const t = useT();
   return (
@@ -460,6 +513,7 @@ export function TestsPage() {
         </div>
         <SnapTest />
         <DpiAnalyzer />
+        <SensConverter />
       </div>
     </>
   );
