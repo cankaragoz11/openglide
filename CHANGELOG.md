@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26
+
 ### Added
 - **Sensitivity converter** on the Hardware tests page: type your sensitivity from CS2, Valorant, Apex Legends or Overwatch 2 and see the matching value in the others, at the same or a new DPI, with the distance for a full turn (cm/360).
 
@@ -53,7 +55,8 @@ First public release. Live at https://cankaragoz11.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/cankaragoz11/openglide/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/cankaragoz11/openglide/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/cankaragoz11/openglide/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cankaragoz11/openglide/compare/v0.1.0...v0.2.0
