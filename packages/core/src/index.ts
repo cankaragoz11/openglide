@@ -10,6 +10,7 @@ export * from './log';
 export * from './vendors';
 export * from './settingsFile';
 export * from './analysis/angleSnapping';
+export * from './analysis/sensitivity';
 export * from './transport/types';
 export * from './transport/webhid';
 export { DemoMouse, demoMeta, demoDevices } from './drivers/demo';
