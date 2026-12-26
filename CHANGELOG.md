@@ -4,6 +4,9 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **Sensitivity converter** on the Hardware tests page: type your sensitivity from CS2, Valorant, Apex Legends or Overwatch 2 and see the matching value in the others, at the same or a new DPI, with the distance for a full turn (cm/360).
+
 ## [0.4.0] - 2026-12-23
 
 ### Added
