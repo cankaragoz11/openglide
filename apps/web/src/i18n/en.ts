@@ -252,6 +252,18 @@ export const en = {
   'tests.sensNewDpi': 'New DPI (optional)',
   'tests.sensTurn': 'One full turn',
   'tests.sensNote': 'For normal view, not zoomed scopes. Turn off mouse acceleration in the game and in Windows. Not sure about your DPI? Measure it above.',
+  'tests.aim': 'Which sensitivity suits you?',
+  'tests.aimDesc': 'Hit the same targets with your own sensitivity, one 20% slower and one 25% faster, without being told which is which. Takes about a minute.',
+  'tests.aimHow': 'Enter the sensitivity you play with and click Start. Turn the view to each target and click it as fast as you can. Press Esc to stop.',
+  'tests.aim.keep': 'Keep {s}',
+  'tests.aim.keepWhy': 'You were clearly faster with your own sensitivity than with the other two.',
+  'tests.aim.change': 'Try {s}',
+  'tests.aim.changeWhy': 'You were clearly faster with it than with your own. Play a few matches with it before you decide, and test again another day.',
+  'tests.aim.unclear': 'No clear winner',
+  'tests.aim.unclearWhy': 'The difference is too small to tell from chance, so there is no reason to change. Test again when your hand is warm.',
+  'tests.aimTime': 'Time per target',
+  'tests.aimHits': 'Clicks that hit',
+  'tests.aimYours': '(yours)',
 
   // drivers
   'drivers.title': 'Driver downloads',

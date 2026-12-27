@@ -5,7 +5,9 @@ import {
 import { Crosshair, Hand, MousePointerClick, PenLine, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Card, Segmented } from '../components/ui';
+import { lockRaw } from '../lib/pointerLock';
 import { useT } from '../lib/settings';
+import { AimTest } from './AimTest';
 import './tests.css';
 
 const CHATTER_MS = 80;
@@ -299,15 +301,6 @@ function HoldTest() {
   );
 }
 
-/** Locks the pointer with raw, unaccelerated movement where the browser supports it (Chromium). */
-async function lockRaw(el: HTMLElement) {
-  try {
-    await (el.requestPointerLock as (o?: { unadjustedMovement?: boolean }) => Promise<void>)({ unadjustedMovement: true });
-  } catch {
-    await el.requestPointerLock();
-  }
-}
-
 function SnapTest() {
   const t = useT();
   const pad = useRef<HTMLDivElement>(null);
@@ -585,6 +578,7 @@ export function TestsPage() {
         <SnapTest />
         <DpiAnalyzer />
         <SensConverter />
+        <AimTest />
       </div>
     </>
   );
