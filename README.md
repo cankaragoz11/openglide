@@ -56,7 +56,7 @@ Every mouse brand ships its own heavy, always-running configuration suite. OpenG
   <tr>
     <td valign="top">
       <h3>🧪 Hardware tests</h3>
-      Real polling-rate graph, double-click chatter detector, hold test, angle snapping test, scroll test that catches wrong-way jumps, a raw-input DPI analyzer and a sensitivity converter between games. Works with <i>any</i> mouse.
+      Real polling-rate graph, double-click chatter detector, hold test, angle snapping test, scroll test that catches wrong-way jumps, a raw-input DPI analyzer, a sensitivity converter between games and a blind test that tells which sensitivity suits you. Works with <i>any</i> mouse.
     </td>
     <td valign="top">
       <h3>⬇️ Driver hub</h3>

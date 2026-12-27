@@ -4,6 +4,9 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **Which sensitivity suits you?** on the Hardware tests page: hit the same 72 targets with your own sensitivity, one 20% slower and one 25% faster, without being told which is which. It only suggests a change when the difference is too large to be luck; otherwise it says so.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added
