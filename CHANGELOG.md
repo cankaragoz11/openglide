@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+
 ### Added
 - **Which sensitivity suits you?** on the Hardware tests page: hit the same 72 targets with your own sensitivity, one 20% slower and one 25% faster, without being told which is which. It only suggests a change when the difference is too large to be luck; otherwise it says so.
 
@@ -64,7 +66,8 @@ First public release. Live at https://cankaragoz11.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/cankaragoz11/openglide/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/cankaragoz11/openglide/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/cankaragoz11/openglide/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/cankaragoz11/openglide/compare/v0.3.0...v0.4.0
