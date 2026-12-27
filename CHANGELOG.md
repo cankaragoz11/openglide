@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
 ### Added
 - **Hold test** on the Hardware tests page: hold the left button for five seconds and see whether the switch lets go by itself, which is why dragged files drop.
 - The **scroll test** now counts wrong-way jumps, the sign of a worn or dusty wheel, and can be reset.
@@ -59,7 +61,8 @@ First public release. Live at https://cankaragoz11.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/cankaragoz11/openglide/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/cankaragoz11/openglide/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/cankaragoz11/openglide/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/cankaragoz11/openglide/compare/v0.2.0...v0.3.0
