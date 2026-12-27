@@ -9,6 +9,7 @@ export * from './types';
 export * from './log';
 export * from './vendors';
 export * from './settingsFile';
+export * from './analysis/aim';
 export * from './analysis/angleSnapping';
 export * from './analysis/sensitivity';
 export * from './analysis/wear';
