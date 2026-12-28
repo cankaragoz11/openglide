@@ -45,7 +45,8 @@ export interface DpiCapability {
   readOnly?: boolean;
 }
 
-export type LightingEffect = 'off' | 'static' | 'breathing' | 'spectrum' | 'wave';
+/** 'other': the mouse runs an effect OpenGlide has no name for. It is only ever read, never offered. */
+export type LightingEffect = 'off' | 'static' | 'breathing' | 'spectrum' | 'wave' | 'other';
 
 /** Actions with built-in translations. Drivers may also use their own action names. */
 export type KnownButtonAction =
@@ -81,7 +82,7 @@ export interface Capabilities {
   debounce?: { min: number; max: number; step: number };
   /** Auto-sleep options in seconds (wireless mice). */
   sleepTimeout?: number[];
-  lighting?: { effects: LightingEffect[] };
+  lighting?: LightingCapability;
   buttons?: {
     labels: string[];
     actions: ButtonAction[];
@@ -99,6 +100,18 @@ export interface LightingState {
   color: string;
   brightness: number;
   speed: number;
+}
+
+/** Effects a mouse offers and which settings each one takes. An omitted list means every effect that could use it. */
+export interface LightingCapability {
+  effects: LightingEffect[];
+  colorEffects?: LightingEffect[];
+  brightnessEffects?: LightingEffect[];
+  /** Brightness percentages the mouse accepts, ascending. Omitted: any. */
+  brightnessLevels?: number[];
+  speedEffects?: LightingEffect[];
+  /** How many speeds the mouse knows, spread evenly over 0 to 100. Omitted: any. */
+  speedLevels?: number;
 }
 
 /**

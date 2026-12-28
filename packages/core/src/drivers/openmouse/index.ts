@@ -25,6 +25,7 @@ import type {
   BatteryInfo,
   Capabilities,
   Driver,
+  LightingCapability,
   LightingEffect,
   LightingState,
   MouseDevice,
@@ -79,24 +80,68 @@ function buttonScheme(client: SupportedClient, s: MouseStatus): ButtonScheme {
   return null;
 }
 
-function toLighting(l: MouseLighting): LightingState {
+/** The mode written for an effect; some mice have two that look the same to us. */
+const modeFor = (l: MouseLighting, effect: LightingEffect): MouseLightingMode | undefined =>
+  (Object.keys(EFFECT_FROM) as MouseLightingMode[]).find((m) => EFFECT_FROM[m] === effect && l.modes.includes(m));
+
+/** Speeds from slow to fast. Large numbers are not levels but the length of one cycle in ms (Logitech). */
+function speedsOf(l: MouseLighting): number[] {
+  const speeds = [...l.speeds].sort((a, b) => a - b);
+  return (speeds[speeds.length - 1] ?? 0) >= 1000 ? speeds.reverse() : speeds;
+}
+
+const nearest = (values: readonly number[], to: number) =>
+  values.reduce((a, b) => (Math.abs(b - to) < Math.abs(a - to) ? b : a));
+
+function lightingCaps(l: MouseLighting): LightingCapability | undefined {
+  const effects = [...new Set(l.modes.map((m) => EFFECT_FROM[m]).filter(hasValue))];
+  if (!effects.length) return undefined;
+  const taking = (modes: readonly MouseLightingMode[]) => effects.filter((fx) => modes.includes(modeFor(l, fx)!));
+  const speeds = speedsOf(l);
+  const levels = [...(l.brightnessLevels ?? [])].sort((a, b) => a - b);
+  const dims = levels.length > 1 || (!levels.length && hasValue(l.brightness));
   return {
-    effect: (l.mode && EFFECT_FROM[l.mode]) ?? 'static',
-    color: l.color ?? '#ffffff',
-    brightness: l.brightness ?? 100,
-    speed: 50,
+    effects,
+    colorEffects: taking(l.colorModes),
+    brightnessEffects: dims ? taking(l.brightnessModes ?? l.modes).filter((fx) => fx !== 'off') : [],
+    ...(levels.length > 1 ? { brightnessLevels: levels } : {}),
+    speedEffects: speeds.length > 1 ? taking(l.reactiveModes) : [],
+    ...(speeds.length > 1 ? { speedLevels: speeds.length } : {}),
   };
 }
 
+function toLighting(l: MouseLighting): LightingState {
+  const speeds = speedsOf(l);
+  const at = hasValue(l.speed) && speeds.length > 1 ? speeds.indexOf(nearest(speeds, l.speed)) : -1;
+  return {
+    effect: l.mode ? (EFFECT_FROM[l.mode] ?? 'other') : 'static',
+    color: l.color ?? '#ffffff',
+    brightness: l.brightness ?? 100,
+    speed: at < 0 ? 50 : Math.round((at / (speeds.length - 1)) * 100),
+  };
+}
+
+/** Only what the user changed and the effect takes is replaced; the rest stays as the mouse reported it. */
 function fromLighting(base: MouseLighting, next: LightingState): MouseLighting {
-  const mode = (Object.keys(EFFECT_FROM) as MouseLightingMode[]).find(
-    (m) => EFFECT_FROM[m] === next.effect && base.modes.includes(m),
-  );
+  const was = toLighting(base);
+  const mode = base.mode && next.effect === was.effect ? base.mode : (modeFor(base, next.effect) ?? base.mode);
+  const takes = (modes: readonly MouseLightingMode[]) => !!mode && modes.includes(mode);
+  const out: MouseLighting = { ...base, mode };
+
+  if (takes(base.colorModes) || !base.color) out.color = next.color;
+
   const levels = base.brightnessLevels;
-  const brightness = levels?.length
-    ? levels.reduce((a, b) => (Math.abs(b - next.brightness) < Math.abs(a - next.brightness) ? b : a))
-    : next.brightness;
-  return { ...base, mode: mode ?? base.mode, color: next.color, brightness };
+  if ((levels?.length || hasValue(base.brightness)) && takes(base.brightnessModes ?? base.modes)) {
+    if (next.brightness !== was.brightness || !hasValue(base.brightness)) {
+      out.brightness = levels?.length ? nearest(levels, next.brightness) : next.brightness;
+    }
+  }
+
+  const speeds = speedsOf(base);
+  if (speeds.length && takes(base.reactiveModes) && (next.speed !== was.speed || !hasValue(base.speed))) {
+    out.speed = speeds[Math.round((next.speed / 100) * (speeds.length - 1))]!;
+  }
+  return out;
 }
 
 export class OpenMouseDevice implements MouseDevice {
@@ -182,8 +227,8 @@ export class OpenMouseDevice implements MouseDevice {
 
       // Lighting
       if (s.lighting && has('setLighting')) {
-        const effects = [...new Set(s.lighting.modes.map((m) => EFFECT_FROM[m]).filter(hasValue))];
-        if (effects.length) caps.lighting = { effects };
+        const lighting = lightingCaps(s.lighting);
+        if (lighting) caps.lighting = lighting;
       }
 
       // Profiles
@@ -348,7 +393,7 @@ export const openmouseDriver: Driver = {
   name: 'OpenMouse protocol drivers',
   vendor: 'OpenMouse community',
   status: 'beta',
-  protocol: '@openmouse/protocol 0.91.0 — 60+ vendor protocols',
+  protocol: '@openmouse/protocol 0.94.1 — 60+ vendor protocols',
   filters: SUPPORTED_HID_FILTERS,
   devices: supportedBrands(DEVICE_DRIVERS.map((d) => d.brand)).map(
     (b): SupportedDevice => ({

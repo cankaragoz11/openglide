@@ -1,4 +1,4 @@
-import type { LightingState } from '@openglide/core';
+import type { LightingEffect, LightingState } from '@openglide/core';
 import { MouseGraphic } from '../../components/MouseGraphic';
 import { Card, Slider } from '../../components/ui';
 import { useT } from '../../lib/settings';
@@ -12,8 +12,16 @@ export function LightingTab({ entry, state, edit }: TabProps) {
   const cap = entry.device.capabilities.lighting!;
   const light = state.lighting ?? DEFAULT;
   const set = (patch: Partial<LightingState>) => edit({ lighting: { ...light, ...patch } });
-  const animated = light.effect === 'breathing' || light.effect === 'spectrum' || light.effect === 'wave';
-  const coloured = light.effect === 'static' || light.effect === 'breathing';
+  // What this mouse takes for this effect; drivers without the lists take everything that makes sense.
+  const takes = (list: LightingEffect[] | undefined, usual: LightingEffect[]) => (list ?? usual).includes(light.effect);
+  const coloured = takes(cap.colorEffects, ['static', 'breathing']);
+  const dimmable = takes(cap.brightnessEffects, ['static', 'breathing', 'spectrum', 'wave']);
+  const animated = takes(cap.speedEffects, ['breathing', 'spectrum', 'wave']);
+  const levels = cap.brightnessLevels;
+  const level = levels ? levels.reduce((a, b, i) => (Math.abs(b - light.brightness) < Math.abs(levels[a]! - light.brightness) ? i : a), 0) : 0;
+  // Up to 20 speeds are shown as steps, more than that as a percentage.
+  const speeds = cap.speedLevels && cap.speedLevels <= 20 ? cap.speedLevels : undefined;
+  const speed = speeds ? Math.round((light.speed / 100) * (speeds - 1)) : 0;
 
   return (
     <div className="grid split">
@@ -31,6 +39,7 @@ export function LightingTab({ entry, state, edit }: TabProps) {
                 </button>
               ))}
             </div>
+            {light.effect === 'other' && <p className="small muted" style={{ margin: '10px 0 0' }}>{t('light.other')}</p>}
           </div>
 
           {coloured && (
@@ -45,7 +54,7 @@ export function LightingTab({ entry, state, edit }: TabProps) {
                     style={{
                       width: 30, height: 30, borderRadius: 9, background: c, cursor: 'pointer',
                       border: light.color.toLowerCase() === c ? '2px solid var(--text)' : '1px solid var(--line-strong)',
-                      boxShadow: light.color.toLowerCase() === c ? `0 0 16px ${c}` : 'none',
+                      boxShadow: light.color.toLowerCase() === c ? '0 0 0 2px var(--panel) inset' : 'none',
                     }}
                   />
                 ))}
@@ -57,22 +66,32 @@ export function LightingTab({ entry, state, edit }: TabProps) {
             </div>
           )}
 
-          {light.effect !== 'off' && (
+          {(dimmable || animated) && (
             <div className="grid grid-2">
-              <div>
-                <div className="row between small" style={{ marginBottom: 8 }}>
-                  <span className="faint">{t('light.brightness')}</span>
-                  <span className="mono">{light.brightness}%</span>
+              {dimmable && (
+                <div>
+                  <div className="row between small" style={{ marginBottom: 8 }}>
+                    <span className="faint">{t('light.brightness')}</span>
+                    <span className="mono">{light.brightness}%</span>
+                  </div>
+                  {levels ? (
+                    <Slider label={t('light.brightness')} value={level} min={0} max={levels.length - 1} step={1} text={`${levels[level]}%`} onChange={(i) => set({ brightness: levels[i]! })} />
+                  ) : (
+                    <Slider label={t('light.brightness')} value={light.brightness} min={0} max={100} step={5} onChange={(v) => set({ brightness: v })} />
+                  )}
                 </div>
-                <Slider label={t('light.brightness')} value={light.brightness} min={0} max={100} step={5} onChange={(v) => set({ brightness: v })} />
-              </div>
+              )}
               {animated && (
                 <div>
                   <div className="row between small" style={{ marginBottom: 8 }}>
                     <span className="faint">{t('light.speed')}</span>
-                    <span className="mono">{light.speed}%</span>
+                    <span className="mono">{speeds ? `${speed + 1} / ${speeds}` : `${light.speed}%`}</span>
                   </div>
-                  <Slider label={t('light.speed')} value={light.speed} min={0} max={100} step={5} onChange={(v) => set({ speed: v })} />
+                  {speeds ? (
+                    <Slider label={t('light.speed')} value={speed} min={0} max={speeds - 1} step={1} text={`${speed + 1} / ${speeds}`} onChange={(i) => set({ speed: Math.round((i / (speeds - 1)) * 100) })} />
+                  ) : (
+                    <Slider label={t('light.speed')} value={light.speed} min={0} max={100} step={5} onChange={(v) => set({ speed: v })} />
+                  )}
                 </div>
               )}
             </div>

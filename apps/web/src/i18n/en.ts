@@ -156,11 +156,13 @@ export const en = {
   'light.color': 'Colour',
   'light.brightness': 'Brightness',
   'light.speed': 'Speed',
+  'light.other': 'The mouse is running an effect of its own that OpenGlide does not know. Pick one above to replace it.',
   'effect.off': 'Off',
   'effect.static': 'Static',
   'effect.breathing': 'Breathing',
   'effect.spectrum': 'Spectrum',
   'effect.wave': 'Wave',
+  'effect.other': 'Other',
 
   // profiles
   'profiles.title': 'Onboard profiles',

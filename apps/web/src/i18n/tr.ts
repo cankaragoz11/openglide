@@ -150,11 +150,13 @@ export const tr: Dict = {
   'light.color': 'Renk',
   'light.brightness': 'Parlaklık',
   'light.speed': 'Hız',
+  'light.other': 'Mouse şu anda OpenGlide’ın tanımadığı kendi efektini gösteriyor. Değiştirmek için yukarıdan birini seç.',
   'effect.off': 'Kapalı',
   'effect.static': 'Sabit',
   'effect.breathing': 'Nefes',
   'effect.spectrum': 'Spektrum',
   'effect.wave': 'Dalga',
+  'effect.other': 'Diğer',
 
   'profiles.title': 'Dahili profiller',
   'profiles.desc': 'Profiller mouse’un hafızasında saklanır. Geçmek için birine tıkla.',

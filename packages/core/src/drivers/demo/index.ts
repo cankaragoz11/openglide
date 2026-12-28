@@ -28,7 +28,7 @@ const capabilities: Capabilities = {
   motionSync: true,
   debounce: { min: 0, max: 20, step: 1 },
   sleepTimeout: [30, 60, 120, 300, 600, 900],
-  lighting: { effects: ['off', 'static', 'breathing', 'spectrum', 'wave'] },
+  lighting: { effects: ['off', 'static', 'breathing', 'spectrum', 'wave'], speedLevels: 5 },
   buttons: {
     labels: ['Left', 'Right', 'Middle', 'Back', 'Forward', 'DPI'],
     actions: ['left-click', 'right-click', 'middle-click', 'back', 'forward', 'dpi-up', 'dpi-down', 'dpi-cycle', 'scroll-up', 'scroll-down', 'profile-cycle', 'media-play', 'volume-up', 'volume-down', 'disabled'],

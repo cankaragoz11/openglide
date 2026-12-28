@@ -80,6 +80,7 @@ export function Slider({
   step,
   onChange,
   label,
+  text,
 }: {
   value: number;
   min: number;
@@ -87,12 +88,15 @@ export function Slider({
   step: number;
   onChange: (v: number) => void;
   label: string;
+  /** Read out instead of the number, when the number is only a position. */
+  text?: string;
 }) {
   const fill = max > min ? ((value - min) / (max - min)) * 100 : 0;
   return (
     <input
       type="range"
       aria-label={label}
+      aria-valuetext={text}
       min={min}
       max={max}
       step={step}

@@ -137,6 +137,70 @@ describe('OpenMouse adapter', () => {
   });
 });
 
+describe('lighting', () => {
+  const zone = {
+    zone: 'Mouse', modes: ['Off', 'Wave', 'Breathing single', 'Static', 'Neon', 'Cycling'], mode: 'Wave', color: '#ff0000', color2: null,
+    colorModes: ['Breathing single', 'Static'], dualColorModes: [], reactiveModes: ['Wave', 'Breathing single', 'Neon', 'Cycling'],
+    speeds: [1, 2, 3, 4, 5], speed: 2, brightness: 40, brightnessLevels: [20, 40, 60, 80, 100],
+  };
+  async function open(lighting: object) {
+    const setLighting = vi.fn(async (_: Record<string, unknown>) => {});
+    const base = await fakeAtk().readStatus();
+    const client = { ...fakeAtk(), readStatus: async () => ({ ...base, lighting: { ...zone, ...lighting } }), setLighting };
+    const mouse = new OpenMouseDevice('l', client as unknown as SupportedClient, transport, new LogBook().logger('t'));
+    await mouse.init();
+    return { setLighting, caps: mouse.capabilities.lighting!, light: (await mouse.readState()).lighting!, mouse };
+  }
+
+  it('offers only what each effect takes and writes the chosen speed', async () => {
+    const { caps, light, mouse, setLighting } = await open({});
+    expect(caps).toEqual({
+      effects: ['off', 'wave', 'breathing', 'static', 'spectrum'],
+      colorEffects: ['breathing', 'static'],
+      brightnessEffects: ['wave', 'breathing', 'static', 'spectrum'],
+      brightnessLevels: [20, 40, 60, 80, 100],
+      speedEffects: ['wave', 'breathing', 'spectrum'],
+      speedLevels: 5,
+    });
+    expect(light).toEqual({ effect: 'wave', color: '#ff0000', brightness: 40, speed: 25 });
+    await mouse.applyState({ lighting: { ...light, speed: 100, color: '#00ff00' } });
+    // Wave takes no colour, so the stored one is left alone.
+    expect(setLighting).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'Wave', speed: 5, brightness: 40, color: '#ff0000' }));
+    await mouse.applyState({ lighting: { ...light, effect: 'static', brightness: 75, color: '#00ff00' } });
+    expect(setLighting).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'Static', speed: 2, brightness: 80, color: '#00ff00' }));
+  });
+
+  it('counts milliseconds the other way round: a longer cycle is slower', async () => {
+    const { light, mouse, setLighting } = await open({ speeds: [1000, 2000, 3000, 5000, 10000], speed: 10000 });
+    expect(light.speed).toBe(0);
+    await mouse.applyState({ lighting: { ...light, speed: 100 } });
+    expect(setLighting).toHaveBeenLastCalledWith(expect.objectContaining({ speed: 1000 }));
+  });
+
+  it('hides speed and brightness when the mouse has none', async () => {
+    const { caps, light, mouse, setLighting } = await open({ speeds: [], speed: null, brightness: undefined, brightnessLevels: undefined });
+    expect(caps).toMatchObject({ speedEffects: [], brightnessEffects: [] });
+    await mouse.applyState({ lighting: { ...light, effect: 'static' } });
+    expect(setLighting.mock.lastCall![0]).toMatchObject({ mode: 'Static', speed: null });
+    expect(setLighting.mock.lastCall![0].brightness).toBeUndefined();
+  });
+
+  it('says so when the effect has no name here and can replace it', async () => {
+    const { caps, light, mouse, setLighting } = await open({ mode: 'Neon' });
+    expect(light.effect).toBe('other');
+    expect(caps.effects).not.toContain('other');
+    await mouse.applyState({ lighting: { ...light, effect: 'static' } });
+    expect(setLighting).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'Static' }));
+  });
+
+  it('keeps fine-grained values that were not touched', async () => {
+    const speeds = Array.from({ length: 255 }, (_, i) => i + 1);
+    const { light, mouse, setLighting } = await open({ speeds, speed: 101, brightness: 40 });
+    await mouse.applyState({ lighting: { ...light, brightness: 100 } });
+    expect(setLighting).toHaveBeenLastCalledWith(expect.objectContaining({ speed: 101, brightness: 100 }));
+  });
+});
+
 /** A WebHID device stand-in that can play input reports. */
 function fakeHidDevice(vendorId: number, productId: number, collections: unknown[]) {
   const target = new EventTarget();
