@@ -4,6 +4,9 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **More mice:** Hator Quasar 3 Ultra 8K, Rapoo MT760, Attack Shark V8 and the original Ninjutso Sora, and more settings on the ATK A9 Ultimate (`@openmouse/protocol` 0.91.0 → 0.94.1). Not tried by us on real hardware.
+
 ### Changed
 - **A calmer look.** Softer dark surfaces with clearer steps between them, no glows, dotted grids or small capital labels, and measured values in the normal font instead of a code font.
 - **Home page:** the three steps come right after the buttons, and the six boxes became a plain list.
@@ -12,6 +15,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 - Pages and tabs open with a short transition. All motion stops when the system asks for reduced motion.
 
 ### Fixed
+- **Lighting:** the speed slider did nothing on most mice. It now sets the speed, in the steps the mouse knows, and colour, brightness and speed only appear for effects that take them.
+- When the mouse runs an effect OpenGlide has no name for, the Lighting tab says so instead of showing "Static".
 - The Buttons, Lighting and Performance tabs were wider than a phone screen.
 - Turkish: model lists and notes about mice were still in English.
 - Wide tables can be scrolled with the keyboard, and screen readers announce which choice is selected.
