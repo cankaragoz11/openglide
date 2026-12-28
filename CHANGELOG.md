@@ -4,6 +4,18 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Changed
+- **A calmer look.** Softer dark surfaces with clearer steps between them, no glows, dotted grids or small capital labels, and measured values in the normal font instead of a code font.
+- **Home page:** the three steps come right after the buttons, and the six boxes became a plain list.
+- **Overview tab:** the mouse and its current settings share one panel; each setting opens its tab.
+- **Driver downloads** is a list you can scan instead of a wall of cards.
+- Pages and tabs open with a short transition. All motion stops when the system asks for reduced motion.
+
+### Fixed
+- The Buttons, Lighting and Performance tabs were wider than a phone screen.
+- Turkish: model lists and notes about mice were still in English.
+- Wide tables can be scrolled with the keyboard, and screen readers announce which choice is selected.
+
 ## [0.7.0] - 2026-12-28
 
 ### Added
