@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { detectLang, translate, type Key, type Lang } from '../i18n';
+import { deviceTextTr } from '../i18n/devices.tr';
 import { createStore, storage, useStore } from './store';
 
 export type Theme = 'system' | 'dark' | 'light';
@@ -52,6 +53,12 @@ export const useSettings = () => useStore(settingsStore);
 export function useT() {
   const lang = useStore(settingsStore, selectLang);
   return useCallback((key: Key, vars?: Record<string, string | number>) => translate(lang, key, vars), [lang]);
+}
+
+/** Model lists and notes written by the drivers, in the current language. */
+export function useDeviceText() {
+  const lang = useStore(settingsStore, selectLang);
+  return useCallback((text: string) => (lang === 'tr' ? deviceTextTr(text) : text), [lang]);
 }
 const selectLang = (s: Settings) => s.lang;
 

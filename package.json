@@ -13,7 +13,7 @@
     "build": "npm run build -w @openglide/web",
     "preview": "npm run preview -w @openglide/web",
     "typecheck": "npm run typecheck -w @openglide/core && npm run typecheck -w @openglide/web",
-    "test": "npm run test -w @openglide/core"
+    "test": "npm run test -w @openglide/core && npm run test -w @openglide/web"
   },
   "engines": {
     "node": ">=22.12"
