@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
 ### Added
 - **More mice:** Hator Quasar 3 Ultra 8K, Rapoo MT760, Attack Shark V8 and the original Ninjutso Sora, and more settings on the ATK A9 Ultimate (`@openmouse/protocol` 0.91.0 → 0.94.1). Not tried by us on real hardware.
 
@@ -83,7 +85,8 @@ First public release. Live at https://cankaragoz11.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/cankaragoz11/openglide/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/cankaragoz11/openglide/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/cankaragoz11/openglide/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/cankaragoz11/openglide/compare/v0.4.0...v0.5.0
