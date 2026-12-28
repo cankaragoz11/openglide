@@ -40,7 +40,7 @@ export function ButtonsTab({ entry, state, edit }: TabProps) {
           <strong>{t('buttons.readOnlyTitle')}</strong> {t('buttons.readOnly')}
         </Callout>
       )}
-      <div className="grid" style={{ gridTemplateColumns: 'minmax(220px, 300px) 1fr' }}>
+      <div className="grid split">
         <div className="card" style={{ display: 'grid', placeItems: 'center', padding: 28 }}>
           <MouseGraphic
             lighting={state.lighting}
@@ -97,7 +97,7 @@ export function ButtonsTab({ entry, state, edit }: TabProps) {
                       {actionLabel(current)}
                     </span>
                   ) : (
-                    <select className="input" value={current} onChange={(e) => assign(i, e.target.value)} style={{ width: 200 }}>
+                    <select className="input" value={current} onChange={(e) => assign(i, e.target.value)} style={{ width: 'min(200px, 46vw)' }}>
                       {!current && <option value="">—</option>}
                       {options.map((a) => (
                         <option key={a} value={a}>

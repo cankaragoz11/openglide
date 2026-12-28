@@ -79,7 +79,7 @@ export function DiagnosticsPage() {
           if (collections.length === 0) return null;
           return (
             <Card key={id} title={`${t('diag.collections')} · ${e.device.info.name}`} desc={`${hex4(e.device.info.vendorId)}:${hex4(e.device.info.productId)}`}>
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t('diag.collections')}>
                 <table className="table mono small">
                   <thead>
                     <tr>

@@ -1,14 +1,14 @@
 import type { Dict } from './index';
 
 export const tr: Dict = {
-  'nav.devices': 'BAĞLI CİHAZLAR',
+  'nav.devices': 'Bağlı cihazlar',
   'nav.noDevices': 'Henüz bağlı mouse yok.',
   'nav.connect': 'Cihaz bağla',
   'nav.demo': 'Demo mouse ile dene',
-  'nav.tools': 'ARAÇLAR',
+  'nav.tools': 'Araçlar',
   'nav.tests': 'Donanım testleri',
   'nav.diagnostics': 'Tanılama',
-  'nav.resources': 'KAYNAKLAR',
+  'nav.resources': 'Kaynaklar',
   'nav.drivers': 'Sürücü indir',
   'nav.support': 'Desteklenen cihazlar',
   'nav.home': 'Ana sayfa',
@@ -19,9 +19,8 @@ export const tr: Dict = {
   'common.on': 'Açık',
   'common.off': 'Kapalı',
 
-  'home.eyebrow': 'Açık kaynak · Kurulum yok · WebHID',
   'home.title': 'Tüm oyuncu mouse’ları için tek kontrol paneli.',
-  'home.sub': 'DPI, polling rate, lift-off ve tuş atamalarını doğrudan tarayıcından değiştir. Şişkin üretici yazılımı yok, hesap yok, telemetri yok — ve kodun tamamı GitHub’da.',
+  'home.sub': 'DPI, polling rate, lift-off ve tuş atamalarını doğrudan tarayıcından değiştir. Şişkin üretici yazılımı yok, hesap yok, telemetri yok. Kodun tamamı GitHub’da.',
   'home.connect': 'Mouse bağla',
   'home.demo': 'Mouse olmadan dene',
   'home.unsupported': 'Tarayıcın WebHID desteklemiyor. Mouse bağlamak için Chrome, Edge, Opera veya başka bir Chromium tabanlı masaüstü tarayıcı kullan. Demo, testler ve sürücü indirme yine de çalışır.',
@@ -38,6 +37,7 @@ export const tr: Dict = {
   'home.f6.t': 'Genişletilebilir',
   'home.f6.d': 'Sürücüler küçük TypeScript modülleridir. Mouse’unu ekle, pull request aç.',
   'home.how': 'Nasıl çalışır',
+  'home.features': 'Neler yapabilirsin?',
   'home.step1': 'Mouse’unu veya kablosuz alıcısını tak.',
   'home.step2': '“Mouse bağla”ya tıkla ve tarayıcı penceresinde seç.',
   'home.step3': 'Ayarları değiştir, önizle ve uygula.',

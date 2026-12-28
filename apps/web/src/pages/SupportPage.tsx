@@ -3,7 +3,7 @@ import { Code2, MessageSquarePlus, Search } from 'lucide-react';
 import { useState } from 'react';
 import { REPO_URL } from '../components/Sidebar';
 import { Card, StatusBadge } from '../components/ui';
-import { useT } from '../lib/settings';
+import { useDeviceText, useT } from '../lib/settings';
 import './drivers.css';
 
 interface Row extends SupportedDevice {
@@ -17,11 +17,12 @@ const ROWS: Row[] = [
 
 export function SupportPage() {
   const t = useT();
+  const say = useDeviceText();
   const [query, setQuery] = useState('');
   const [remapOnly, setRemapOnly] = useState(false);
   const q = query.trim().toLowerCase();
   const rows = ROWS.filter(
-    (r) => (!remapOnly || r.features.includes('buttons')) && (!q || `${r.vendor} ${r.name}`.toLowerCase().includes(q)),
+    (r) => (!remapOnly || r.features.includes('buttons')) && (!q || `${r.vendor} ${r.name} ${say(r.name)}`.toLowerCase().includes(q)),
   );
 
   return (
@@ -40,13 +41,13 @@ export function SupportPage() {
         </label>
         <div className="row" style={{ gap: 10 }}>
           <span className="faint small">{t('support.count', { n: rows.length })}</span>
-          <button className={`chip ${remapOnly ? 'on' : ''}`} onClick={() => setRemapOnly((v) => !v)}>
+          <button className={`chip ${remapOnly ? 'on' : ''}`} aria-pressed={remapOnly} onClick={() => setRemapOnly((v) => !v)}>
             {t('support.remapOnly')}
           </button>
         </div>
       </div>
 
-      <div className="card table-wrap">
+      <div className="card table-wrap" tabIndex={0} role="region" aria-label={t('support.title')}>
         <table className="table">
           <thead>
             <tr>
@@ -60,8 +61,8 @@ export function SupportPage() {
             {rows.map((r) => (
               <tr key={`${r.driver}|${r.vendor}|${r.name}`}>
                 <td>
-                  <div style={{ fontWeight: 600 }}>{r.name}</div>
-                  <div className="faint small">{r.vendor}{r.notes ? ` · ${r.notes}` : ''}</div>
+                  <div style={{ fontWeight: 600 }}>{say(r.name)}</div>
+                  <div className="faint small">{r.vendor}{r.notes ? ` · ${say(r.notes)}` : ''}</div>
                 </td>
                 <td className="small muted">{r.driver}</td>
                 <td>

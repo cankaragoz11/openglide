@@ -136,7 +136,7 @@ export function PerformanceTab({ entry, state, edit }: TabProps) {
           <div className="row wrap" style={{ marginTop: 14 }}>
             <span className="faint small">{t('perf.presets')}:</span>
             {PRESETS.filter((p) => p >= dpiCap.min && p <= dpiCap.max).map((p) => (
-              <button key={p} className={`chip ${stages[active] === p ? 'on' : ''}`} onClick={() => setStage(active, snapDpi(p, dpiCap))}>
+              <button key={p} className={`chip ${stages[active] === p ? 'on' : ''}`} aria-pressed={stages[active] === p} onClick={() => setStage(active, snapDpi(p, dpiCap))}>
                 {p}
               </button>
             ))}
@@ -157,7 +157,7 @@ export function PerformanceTab({ entry, state, edit }: TabProps) {
           <div className="row wrap" style={{ marginTop: 14 }}>
             <span className="faint small">{t('perf.presets')}:</span>
             {PRESETS.filter((p) => p >= dpiCap.min && p <= dpiCap.max).map((p) => (
-              <button key={p} className={`chip ${stages[0] === p ? 'on' : ''}`} onClick={() => setStage(0, snapDpi(p, dpiCap))}>
+              <button key={p} className={`chip ${stages[0] === p ? 'on' : ''}`} aria-pressed={stages[0] === p} onClick={() => setStage(0, snapDpi(p, dpiCap))}>
                 {p}
               </button>
             ))}

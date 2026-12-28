@@ -1,13 +1,13 @@
 export const en = {
   // navigation
-  'nav.devices': 'CONNECTED DEVICES',
+  'nav.devices': 'Connected devices',
   'nav.noDevices': 'No mouse connected yet.',
   'nav.connect': 'Connect device',
   'nav.demo': 'Try the demo mouse',
-  'nav.tools': 'TOOLS',
+  'nav.tools': 'Tools',
   'nav.tests': 'Hardware tests',
   'nav.diagnostics': 'Diagnostics',
-  'nav.resources': 'RESOURCES',
+  'nav.resources': 'Resources',
   'nav.drivers': 'Driver downloads',
   'nav.support': 'Supported devices',
   'nav.home': 'Home',
@@ -19,9 +19,8 @@ export const en = {
   'common.off': 'Off',
 
   // home
-  'home.eyebrow': 'Open source · No install · WebHID',
   'home.title': 'One control panel for every gaming mouse.',
-  'home.sub': 'Change DPI, polling rate, lift-off and buttons straight from your browser. No vendor bloatware, no account, no telemetry — and the code is on GitHub.',
+  'home.sub': 'Change DPI, polling rate, lift-off and buttons straight from your browser. No vendor bloatware, no account, no telemetry. The code is on GitHub.',
   'home.connect': 'Connect a mouse',
   'home.demo': 'Try without a mouse',
   'home.unsupported': 'Your browser does not support WebHID. Use Chrome, Edge, Opera or another Chromium-based desktop browser to connect a mouse. The demo, tests and driver downloads still work.',
@@ -38,6 +37,7 @@ export const en = {
   'home.f6.t': 'Built to extend',
   'home.f6.d': 'Drivers are small TypeScript modules. Add your mouse and open a pull request.',
   'home.how': 'How it works',
+  'home.features': 'What it can do',
   'home.step1': 'Plug in your mouse or its wireless receiver.',
   'home.step2': 'Click “Connect a mouse” and pick it in the browser prompt.',
   'home.step3': 'Adjust settings, preview them, then apply.',

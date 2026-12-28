@@ -1,12 +1,11 @@
-import { Apple, ExternalLink, Globe, Monitor, Search, Terminal } from 'lucide-react';
+import { Check, ExternalLink, Globe, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { REPO_URL } from '../components/Sidebar';
 import { Callout } from '../components/ui';
 import { DRIVER_LINKS, type Platform } from '../data/drivers';
-import { useT } from '../lib/settings';
+import { useDeviceText, useT } from '../lib/settings';
 import './drivers.css';
 
-const PLATFORM_ICON: Record<Platform, typeof Monitor> = { windows: Monitor, macos: Apple, linux: Terminal, web: Globe };
 const PLATFORM_LABEL: Record<Platform, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux', web: 'Web' };
 
 const monogram = (brand: string) =>
@@ -20,6 +19,7 @@ const monogram = (brand: string) =>
 
 export function DriversPage() {
   const t = useT();
+  const say = useDeviceText();
   const [query, setQuery] = useState('');
   const [platform, setPlatform] = useState<Platform | 'all'>('all');
 
@@ -48,7 +48,7 @@ export function DriversPage() {
         </label>
         <div className="row wrap" style={{ gap: 6 }}>
           {(['all', 'windows', 'macos', 'web'] as const).map((p) => (
-            <button key={p} className={`chip ${platform === p ? 'on' : ''}`} onClick={() => setPlatform(p)}>
+            <button key={p} className={`chip ${platform === p ? 'on' : ''}`} aria-pressed={platform === p} onClick={() => setPlatform(p)}>
               {p === 'all' ? t('drivers.all') : p === 'web' ? t('drivers.web') : PLATFORM_LABEL[p]}
             </button>
           ))}
@@ -58,46 +58,40 @@ export function DriversPage() {
       {list.length === 0 ? (
         <div className="card empty">{t('drivers.none')}</div>
       ) : (
-        <div className="driver-grid">
+        <ul className="card driver-list">
           {list.map((d) => (
-            <article key={d.brand + d.software} className="card driver-card">
-              <div className="row" style={{ gap: 12 }}>
-                <span className="monogram" style={{ '--brand': d.color } as React.CSSProperties}>
-                  {monogram(d.brand)}
-                </span>
-                <div style={{ minWidth: 0 }}>
-                  <div className="driver-brand">{d.brand}</div>
-                  <div className="faint small">{d.software}</div>
-                </div>
+            <li key={d.brand + d.software}>
+              <span className="monogram" style={{ '--brand': d.color } as React.CSSProperties} aria-hidden>
+                {monogram(d.brand)}
+              </span>
+              <div className="driver-name">
+                <div className="driver-brand">{d.brand}</div>
+                <div className="faint small">{d.software}{d.note && ` · ${say(d.note)}`}</div>
               </div>
-              <div className="row wrap" style={{ gap: 6 }}>
-                {d.platforms.map((p) => {
-                  const Icon = PLATFORM_ICON[p];
-                  return (
-                    <span key={p} className="badge">
-                      <Icon size={11} />
-                      {PLATFORM_LABEL[p]}
-                    </span>
-                  );
-                })}
-                {d.openglide && <span className="badge accent">{t('drivers.openglide')}</span>}
+              <div className="driver-tags">
+                {d.openglide && (
+                  <span className="driver-ok">
+                    <Check size={14} aria-hidden />
+                    {t('drivers.openglide')}
+                  </span>
+                )}
+                <span>{d.platforms.map((p) => PLATFORM_LABEL[p]).join(', ')}</span>
               </div>
-              {d.note && <p className="faint small" style={{ margin: 0 }}>{d.note}</p>}
               <div className="driver-actions">
-                <a className="btn sm primary" href={d.url} target="_blank" rel="noreferrer noopener">
-                  {t('drivers.download')}
-                  <ExternalLink size={13} />
-                </a>
                 {d.webUrl && d.webUrl !== d.url && (
-                  <a className="btn sm" href={d.webUrl} target="_blank" rel="noreferrer noopener">
+                  <a className="btn sm ghost" href={d.webUrl} target="_blank" rel="noreferrer noopener">
                     <Globe size={13} />
                     {t('drivers.open')}
                   </a>
                 )}
+                <a className="btn sm" href={d.url} target="_blank" rel="noreferrer noopener">
+                  {t('drivers.download')}
+                  <ExternalLink size={13} />
+                </a>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <div style={{ marginTop: 20 }}>

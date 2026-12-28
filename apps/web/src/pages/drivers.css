@@ -2,14 +2,24 @@
 .search svg { position: absolute; left: 12px; color: var(--text-faint); pointer-events: none; }
 .search .input { width: 100%; padding-left: 36px; }
 
-.driver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-.driver-card { display: grid; gap: 14px; padding: 18px; align-content: start; transition: border-color 0.2s, transform 0.2s var(--ease); }
-.driver-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-.driver-brand { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.driver-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.driver-list { list-style: none; margin: 0; padding: 0; }
+.driver-list li {
+  display: grid; grid-template-columns: 40px minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center; gap: 16px; padding: 12px 18px;
+}
+.driver-list li + li { border-top: 1px solid var(--line); }
+.driver-brand { font-weight: 600; font-size: 15px; }
+.driver-tags { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--text-faint); }
+.driver-ok { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 500; }
+.driver-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .driver-list li { grid-template-columns: 40px 1fr; padding: 14px 16px; gap: 10px 14px; }
+  .driver-tags, .driver-actions { grid-column: 2; justify-content: flex-start; }
+}
 
 .monogram {
-  width: 42px; height: 42px; flex: none; border-radius: 11px;
+  width: 40px; height: 40px; flex: none; border-radius: 11px;
   display: grid; place-items: center;
   font-weight: 700; font-size: 14px; letter-spacing: -0.02em;
   color: color-mix(in srgb, var(--brand) 72%, #fff);

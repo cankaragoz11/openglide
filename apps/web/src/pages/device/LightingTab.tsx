@@ -16,7 +16,7 @@ export function LightingTab({ entry, state, edit }: TabProps) {
   const coloured = light.effect === 'static' || light.effect === 'breathing';
 
   return (
-    <div className="grid" style={{ gridTemplateColumns: 'minmax(220px, 300px) 1fr' }}>
+    <div className="grid split">
       <div className="card" style={{ display: 'grid', placeItems: 'center', padding: 28, background: 'radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--led, transparent) 8%, transparent), transparent 70%), var(--panel)' }}>
         <MouseGraphic lighting={light} size={200} />
       </div>
@@ -26,7 +26,7 @@ export function LightingTab({ entry, state, edit }: TabProps) {
             <div className="label small faint" style={{ marginBottom: 8 }}>{t('light.effect')}</div>
             <div className="row wrap">
               {cap.effects.map((fx) => (
-                <button key={fx} className={`chip ${light.effect === fx ? 'on' : ''}`} onClick={() => set({ effect: fx })}>
+                <button key={fx} className={`chip ${light.effect === fx ? 'on' : ''}`} aria-pressed={light.effect === fx} onClick={() => set({ effect: fx })}>
                   {t(`effect.${fx}` as const)}
                 </button>
               ))}

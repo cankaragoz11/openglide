@@ -61,7 +61,11 @@ export function DevicePage({ id, tab }: { id: string; tab?: string }) {
     <>
       <header className="page-head" style={{ marginBottom: 14 }}>
         <div>
-          <div className="row wrap" style={{ gap: 8, marginBottom: 6 }}>
+          <h1 className="page-title">{device.info.name}</h1>
+          <p className="page-sub">
+            {device.info.vendor} · {device.driver.name}
+          </p>
+          <div className="row wrap" style={{ gap: 8, marginTop: 10 }}>
             <span className="badge">
               <ConnIcon size={12} />
               {t(`conn.${device.info.connection}` as const)}
@@ -74,10 +78,6 @@ export function DevicePage({ id, tab }: { id: string; tab?: string }) {
               </span>
             )}
           </div>
-          <h1 className="page-title">{device.info.name}</h1>
-          <p className="page-sub">
-            {device.info.vendor} · <span className="mono">{device.driver.name}</span>
-          </p>
         </div>
         <div className="row">
           <button className="btn sm" onClick={() => refresh(id)} disabled={entry.status === 'loading' || entry.status === 'applying'}>
@@ -119,14 +119,14 @@ export function DevicePage({ id, tab }: { id: string; tab?: string }) {
           <p>{t('device.loading')}</p>
         </div>
       ) : (
-        <>
-          {current === 'overview' && <OverviewTab {...props} />}
+        <div key={current} className="enter">
+          {current === 'overview' && <OverviewTab {...props} tabs={tabs} />}
           {current === 'performance' && <PerformanceTab {...props} />}
           {current === 'sensor' && <SensorTab {...props} />}
           {current === 'buttons' && <ButtonsTab {...props} />}
           {current === 'lighting' && <LightingTab {...props} />}
           {current === 'profiles' && <ProfilesTab {...props} />}
-        </>
+        </div>
       )}
 
       {pending.length > 0 && !autoApply && (
