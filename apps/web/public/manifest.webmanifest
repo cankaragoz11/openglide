@@ -4,7 +4,7 @@
   "description": "Open-source control panel for gaming mice.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#08090a",
-  "theme_color": "#08090a",
+  "background_color": "#101215",
+  "theme_color": "#101215",
   "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

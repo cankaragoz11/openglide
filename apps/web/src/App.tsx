@@ -55,7 +55,7 @@ export function App() {
           <MousePointer2 size={16} color="var(--accent)" />
           <strong>OpenGlide</strong>
         </div>
-        <div className="main-inner">
+        <div key={page} className="main-inner enter">
           <Page route={route} />
         </div>
       </main>

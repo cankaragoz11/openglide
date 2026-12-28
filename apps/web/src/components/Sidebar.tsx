@@ -45,7 +45,7 @@ export function Sidebar({ route }: { route: string[] }) {
         </span>
         <span>
           <div className="brand-name">OpenGlide</div>
-          <div className="brand-sub">v{version} · open source</div>
+          <div className="brand-sub">v{version} · AGPL-3.0</div>
         </span>
       </a>
 
@@ -79,7 +79,7 @@ export function Sidebar({ route }: { route: string[] }) {
           );
         })}
         <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
-          <button className="btn primary sm block" onClick={connectDevice} disabled={!hid}>
+          <button className="btn sm block" onClick={connectDevice} disabled={!hid}>
             <Plus size={15} />
             {t('nav.connect')}
           </button>
