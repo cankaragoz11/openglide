@@ -49,7 +49,7 @@ export const OPENMOUSE_BRANDS: BrandEntry[] = [
   { brand: 'Motospeed', models: 'X6 and supported models', features: BASE },
   { brand: 'Redragon', models: 'Supported Redragon mice', features: BASE },
   { brand: 'Fantech', models: 'Supported Fantech mice', features: BASE },
-  { brand: 'Ninjutso', models: 'Sora V2 / V3, TEN family', features: BASE },
+  { brand: 'Ninjutso', models: 'Sora (original, V2, V3), TEN family', features: BASE },
   { brand: 'Orbital', models: 'Supported Orbital mice', features: BASE },
   { brand: 'RAWM', models: 'Supported RAWM mice', features: BASE },
   { brand: 'VAXEE', models: 'Supported VAXEE mice', features: BASE },
@@ -59,6 +59,8 @@ export const OPENMOUSE_BRANDS: BrandEntry[] = [
   { brand: 'WALLHACK', models: 'Supported models', features: BASE },
   { brand: 'Wooting', models: 'Analog devices (read-only)', features: [] },
   { brand: 'Delux', models: 'M800 Mini / M600 Pro', features: BASE },
+  { brand: 'Hator', models: 'Quasar 3 Ultra 8K (2.4 GHz receiver)', features: [...BASE, 'angleSnapping', 'rippleControl', 'motionSync', 'debounce', 'sleepTimeout', 'lighting'] },
+  { brand: 'Rapoo', models: 'VT9 Pro, VT2, MT760', features: ['dpi', 'pollingRates', 'battery'], notes: 'The VT9 Pro is read-only. The MT760 can only be changed through its receiver, not over the cable.' },
   { brand: 'Ryunix', models: 'Kyu Pro MX1', features: BASE },
   { brand: 'GravaStar', models: 'Pulsar-protocol GravaStar mice', features: BASE },
   {

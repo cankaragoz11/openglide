@@ -16,6 +16,6 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@openmouse/protocol": "0.91.0"
+    "@openmouse/protocol": "0.94.1"
   }
 }

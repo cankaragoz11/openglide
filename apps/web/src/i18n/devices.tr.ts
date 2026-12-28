@@ -17,6 +17,8 @@ export const DEVICE_TEXT_TR: Record<string, string> = {
   'Button assignments are shown read-only.': 'Tuş atamaları gösterilir ama değiştirilemez.',
   'Button assignments are read from the mouse; changing them is not supported by this driver yet.':
     'Tuş atamaları mouse’tan okunur; bu sürücü henüz değiştiremiyor.',
+  'The VT9 Pro is read-only. The MT760 can only be changed through its receiver, not over the cable.':
+    'VT9 Pro yalnızca okunur. MT760 ise yalnızca alıcısı üzerinden değiştirilebilir, kabloyla değil.',
   'XS Flow is listen-only: OpenGlide follows its DPI button but cannot change settings.':
     'XS Flow yalnızca dinlenir: OpenGlide DPI tuşunu izler ama ayarları değiştiremez.',
   'Settings depend on the model and are read from its driver when it connects.':
@@ -34,6 +36,7 @@ export const DEVICE_TEXT_TR: Record<string, string> = {
   'XS, XS Flow 2 Speed, XS Flow (receiver 32c2:0066, also sold as T-Wolf X8)':
     'XS, XS Flow 2 Speed, XS Flow (alıcı 32c2:0066, T-Wolf X8 adıyla da satılır)',
   'A9 family (A9 Plus, A9 Mini +), X1 Pro Max, F1 Ultimate, R1 family': 'A9 ailesi (A9 Plus, A9 Mini +), X1 Pro Max, F1 Ultimate, R1 ailesi',
+  'Quasar 3 Ultra 8K (2.4 GHz receiver)': 'Quasar 3 Ultra 8K (2,4 GHz alıcı)',
   'X11 and GearHub-protocol mice': 'X11 ve GearHub protokollü mouse’lar',
   'OP1 8k, XM2 8k, wireless series': 'OP1 8k, XM2 8k, kablosuz seri',
   'HSK Pro / Plus / ACE, Fenrir family, XVI': 'HSK Pro / Plus / ACE, Fenrir ailesi, XVI',
@@ -43,7 +46,7 @@ export const DEVICE_TEXT_TR: Record<string, string> = {
   'M6, 4K series, Nape Pro': 'M6, 4K serisi, Nape Pro',
   'Atlantis and other Lamzu-protocol mice': 'Atlantis ve Lamzu protokollü diğer mouse’lar',
   'A5 Pro Max, dock and V3-protocol mice': 'A5 Pro Max, dock ve V3 protokollü mouse’lar',
-  'Sora V2 / V3, TEN family': 'Sora V2 / V3, TEN ailesi',
+  'Sora (original, V2, V3), TEN family': 'Sora (ilk model, V2, V3), TEN ailesi',
   'Pulsar protocol mice incl. XS1 and Pro series; GravaStar': 'XS1 ve Pro serisi dahil Pulsar protokollü mouse’lar; GravaStar',
   'Dragonfly F2 family': 'Dragonfly F2 ailesi',
   'R1 family (Beken)': 'R1 ailesi (Beken)',
